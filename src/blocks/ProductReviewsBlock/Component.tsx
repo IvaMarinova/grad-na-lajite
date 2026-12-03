@@ -10,6 +10,9 @@ type ProductReviewsBlockProps = NonNullable<ProductBlock['reviews']> & {
 export const ProductReviewsBlockComponent = (props: ProductReviewsBlockProps) => {
   const { heading, cardsArray, id } = props
 
+  // Без отзиви секцията не се показва.
+  if (!cardsArray?.length) return null
+
   return (
     <section
       className="w-full flex flex-col relative bg-purpleBackground"

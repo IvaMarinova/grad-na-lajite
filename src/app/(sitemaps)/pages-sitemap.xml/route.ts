@@ -39,7 +39,8 @@ const getPagesSitemap = unstable_cache(
 
     const sitemap = results.docs
       ? results.docs
-          .filter((page) => Boolean(page?.slug))
+          // „blogs“ държи само SEO текста на /blog, затова не е отделна страница в картата.
+          .filter((page) => Boolean(page?.slug) && page?.slug !== 'blogs')
           .map((page) => {
             return {
               loc: page?.slug === 'home' ? `${SITE_URL}/` : `${SITE_URL}/${page?.slug}`,

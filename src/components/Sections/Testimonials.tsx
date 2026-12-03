@@ -121,6 +121,9 @@ const Testimonials = ({ data }: { data: HomeBlock['testimonials'] }) => {
     )
   })
 
+  // Без отзиви секцията не се показва изобщо (вместо празно заглавие).
+  if (!data?.cardsArray?.length && !extraComment.length) return null
+
   return (
     <section className="w-full py-10 md:py-20 flex">
       <div className="w-full content_wrapper_mobile-full flex flex-col gap-10">

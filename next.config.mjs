@@ -26,6 +26,10 @@ const nextConfig = {
       },
     ],
   },
+  // /blogs е празна страница, която пази само SEO текста на блога. Хората я пращаме към /blog.
+  async redirects() {
+    return [{ source: '/blogs', destination: '/blog', permanent: true }]
+  },
   reactStrictMode: true,
   productionBrowserSourceMaps: false,
 }
