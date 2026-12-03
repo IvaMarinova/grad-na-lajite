@@ -10,8 +10,11 @@ const COOKIE_CONSENT_MAX_AGE = 15552000
 const updateGoogleConsent = (consent: Record<string, 'granted' | 'denied'>) => {
   window.dataLayer = window.dataLayer || []
 
-  const gtag = (...args: unknown[]) => {
-    window.dataLayer?.push(args)
+  // GTM приема consent команди само като обекта `arguments` (както в layout.tsx).
+  // Обикновен масив от `...args` се игнорира и съгласието остава „denied“.
+  function gtag(..._args: unknown[]) {
+    // eslint-disable-next-line prefer-rest-params
+    window.dataLayer?.push(arguments)
   }
 
   gtag('consent', 'update', consent)
