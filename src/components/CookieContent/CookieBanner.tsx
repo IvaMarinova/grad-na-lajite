@@ -23,7 +23,11 @@ const updateGoogleConsent = (consent: Record<string, 'granted' | 'denied'>) => {
 const CookieBanner = () => {
   const [isOpen, setIsOpen] = useState(false)
 
-  const consentGrantedAdStorage = useCallback(() => {
+  // fireGrantedEvent: true само при ново натискане на „Приемам всички“.
+  // При вече прието съгласие (бисквитката е там) layout.tsx слага „granted“ още при
+  // зареждане и маркерите в GTM тръгват сами, затова събитието не се праща повторно
+  // (иначе page_view и пикселът биха се отчели два пъти).
+  const consentGrantedAdStorage = useCallback((fireGrantedEvent: boolean) => {
     updateGoogleConsent({
       ad_storage: 'granted',
       ad_user_data: 'granted',
@@ -31,7 +35,9 @@ const CookieBanner = () => {
       analytics_storage: 'granted',
     })
 
-    window.dataLayer?.push({ event: 'consent_granted' })
+    if (fireGrantedEvent) {
+      window.dataLayer?.push({ event: 'consent_granted' })
+    }
   }, [])
 
   const consentDeniedNonEssential = useCallback(() => {
@@ -48,7 +54,7 @@ const CookieBanner = () => {
       const cookieConsentValue = await cookieConsent()
 
       if (cookieConsentValue === 'granted') {
-        consentGrantedAdStorage()
+        consentGrantedAdStorage(false)
         setIsOpen(false)
       } else if (cookieConsentValue === 'necessary') {
         consentDeniedNonEssential()
@@ -65,7 +71,7 @@ const CookieBanner = () => {
 
   const handleAccept = () => {
     document.cookie = `cookie-consent=granted; path=/; max-age=${COOKIE_CONSENT_MAX_AGE}`
-    consentGrantedAdStorage()
+    consentGrantedAdStorage(true)
     setIsOpen(false)
   }
 
