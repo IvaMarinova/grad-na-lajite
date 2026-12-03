@@ -11,6 +11,21 @@
 
 ---
 
+## 2026-12-03 · Абонаментите за бюлетина се броят като цел
+
+**Клон:** `feature/newsletter-signup-tracking`
+**Файлове:** `src/services/anatilitics.ts`, `src/blocks/SubsciptionForm/Component.tsx`, `src/SubsciptionModal/Component.client.tsx`, `src/Stripe/components/PaymentForm.tsx`, `src/components/Checkout/PaymentFormSection.tsx`
+
+**Проблем:** Не знаехме колко хора се абонират и откъде (изскачащия прозорец, формата в страница или при поръчка), а само колко купуват.
+
+**Промяна:** При успешен абонамент сайтът праща събитие `sign_up` с откъде е (`popup`, `other`, `checkout`). В GTM то отива към Google Analytics като цел и към Meta като Lead, само при прието съгласие.
+
+**Проверка:** абонирай се с тестов имейл → Google Analytics → Realtime → събитие `sign_up`.
+
+**Връщане:** Revert на тази заявка. Абонаментът работи по същия начин и без нея.
+
+---
+
 ## 2026-12-03 · Покупката към Meta и от сървъра (Conversions API)
 
 **Клон:** `feature/meta-conversions-api` (идва след `fix/purchase-value`)

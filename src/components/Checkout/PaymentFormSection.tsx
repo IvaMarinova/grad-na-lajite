@@ -15,7 +15,7 @@ import { roundMoney } from '@/utils/roundMoney'
 import { subscribeAction } from '@/action/subscribe'
 import { addSubscribeValueToCookie } from '@/utils/subscribeToCookie'
 import { LS_SUBSCRIBED, setForDays, SUB_DAYS } from '@/utils/newsletterPopup'
-import { PURCHASE } from '@/services/anatilitics'
+import { PURCHASE, SIGN_UP } from '@/services/anatilitics'
 
 const PaymentFormSection = () => {
   const dispatch = useAppDispatch()
@@ -178,6 +178,7 @@ const PaymentFormSection = () => {
 
         if (!!userWantSubscription) {
           subscribeAction(formData.email, 'checkout')
+          SIGN_UP('checkout')
 
           setForDays(LS_SUBSCRIBED, SUB_DAYS) // ✅ 365 дни suppression
 
