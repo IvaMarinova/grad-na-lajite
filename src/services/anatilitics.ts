@@ -113,3 +113,11 @@ export const PURCHASE = (
     },
   })
 }
+
+// Абонамент за бюлетина. method: откъде е абонаментът (popup, форма в страница, при поръчка).
+export const SIGN_UP = (method: 'popup' | 'other' | 'checkout') => {
+  if (!isBrowser) return
+
+  window.dataLayer = window.dataLayer || []
+  window.dataLayer.push({ event: 'sign_up', method })
+}

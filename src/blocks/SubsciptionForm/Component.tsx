@@ -1,6 +1,7 @@
 'use client'
 
 import { subscribeAction } from '@/action/subscribe'
+import { SIGN_UP } from '@/services/anatilitics'
 import { GenericHeading, GenericImage, GenericParagraph } from '@/components/Generic'
 import SectionWrapper from '@/components/Wrappers/SectionWrapper'
 import { useAppDispatch, useAppSelector } from '@/hooks/redux-hooks'
@@ -33,6 +34,7 @@ export const SubscriptionFormBlock: React.FC<SubscriptionForm> = (props) => {
         const res = await subscribeAction(email, 'other')
 
         if (res.ok) {
+          SIGN_UP('other')
           setMessage(res.message)
 
           dispatch(

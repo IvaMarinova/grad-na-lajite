@@ -1,6 +1,7 @@
 'use client'
 
 import { subscribeAction } from '@/action/subscribe'
+import { SIGN_UP } from '@/services/anatilitics'
 import { CloseCircle, DiscountIcon } from '@/assets/icons'
 import { GenericHeading, GenericImage, GenericParagraph } from '@/components/Generic'
 import { useAppDispatch, useAppSelector } from '@/hooks/redux-hooks'
@@ -57,6 +58,7 @@ const SubscriptionModalClient = ({ data }: { data: SubscriptionModal }) => {
         const res = await subscribeAction(email, 'popup')
 
         if (res.ok) {
+          SIGN_UP('popup')
           // IMPORTANT: write suppression immediately (prevents multi-tab race)
           setForDays(LS_SUBSCRIBED, SUB_DAYS)
 
