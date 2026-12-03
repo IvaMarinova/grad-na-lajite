@@ -38,6 +38,7 @@ export const Footer: GlobalConfig = {
       fields: [
         link({
           appearances: false,
+          required: false,
         }),
         {
           name: 'media',
@@ -63,6 +64,7 @@ export const Footer: GlobalConfig = {
       fields: [
         link({
           appearances: false,
+          required: false,
         }),
         {
           name: 'media',
@@ -88,6 +90,7 @@ export const Footer: GlobalConfig = {
       fields: [
         link({
           appearances: false,
+          required: false,
         }),
         {
           name: 'media',
@@ -109,7 +112,7 @@ export const Footer: GlobalConfig = {
     {
       name: 'contacts',
       type: 'richText',
-      label: 'Контакти',
+      label: 'Текст най-долу (авторски права, фирма, ЕИК)',
       editor: lexicalEditor({
         features: ({ rootFeatures }) => {
           return [
