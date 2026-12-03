@@ -81,7 +81,7 @@ const SubscriptionModalClient = ({ data }: { data: SubscriptionModal }) => {
         setMessage(res.fieldErrors?.email ?? res.message)
       } catch (err) {
         console.log(err)
-        setMessage('Нещо се обърка. Опитайте отново.')
+        setMessage('Нещо се обърка. Опитай отново.')
       }
     })
   }
@@ -144,7 +144,7 @@ const SubscriptionModalClient = ({ data }: { data: SubscriptionModal }) => {
               <div className="w-full flex flex-col items-center justify-center gap-4">
                 <input
                   type="email"
-                  placeholder="Email"
+                  placeholder="Твоят имейл"
                   className="w-full p-2 text-[14px] md:text-[16px]
                 rounded-[10px] bg-white text-[#1a0f2e] placeholder:text-[#1a0f2e]/80 placeholder:font-bold"
                   value={email}
@@ -159,12 +159,12 @@ const SubscriptionModalClient = ({ data }: { data: SubscriptionModal }) => {
                     subscriptionHandler()
                   }}
                 >
-                  {pending ? 'Абониране...' : 'Абонирай ме'}
+                  {pending ? 'Изпращаме...' : 'Вземи кода'}
                 </button>
               </div>
 
               <p className="text-white/60 text-[12px] md:text-[14px] mt-4 text-center">
-                Записвайки се, сте съгласни с нашата{' '}
+                Като се абонираш, приемаш нашата{' '}
                 <Link className="underline" href="/privacy-policy">
                   Политика за поверителност
                 </Link>{' '}

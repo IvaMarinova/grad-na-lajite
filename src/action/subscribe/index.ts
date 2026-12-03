@@ -34,7 +34,7 @@ export async function subscribeAction(
   try {
     const parsed = userEmail.trim().toLowerCase()
 
-    if (!parsed) return { ok: false, message: 'Invalid email address.' }
+    if (!parsed) return { ok: false, message: 'Моля, въведи валиден имейл.' }
 
     const payload = await getPayload({ config: configPromise })
 
@@ -105,8 +105,8 @@ export async function subscribeAction(
       return {
         ok: true,
         message: userId
-          ? 'Вече сте абонирани. Профилът е синхронизиран със записа за абонамент.'
-          : 'Вече сте абонирани с този имейл.',
+          ? 'Вече имаш абонамент. Благодарим!'
+          : 'Този имейл вече е в списъка ни. Благодарим!',
         discountCode: sub.discountCode ?? discountCodeToReturn, // ако имаш поле discountCode в subscriptions
         userName: userId ? ((userRes.docs[0] as User).firstName as string) : 'Играч',
       }
@@ -125,16 +125,16 @@ export async function subscribeAction(
 
     return {
       ok: true,
-      message: 'Успешно се абонирахте.',
+      message: 'Готово! Провери пощата си - кодът е там.',
       discountCode: userRes.docs.length > 0 ? discountCodeToReturn : anonimousDiscountCodeToReturn,
       userName: userId ? ((userRes.docs[0] as User).firstName as string) : 'Играч',
     }
   } catch (error: unknown) {
     const err = error as { data: { errors: { message: string }[] } }
     if (err?.data?.errors?.[0]?.message?.includes('unique')) {
-      return { ok: true, message: 'Вече сте абонирани с този имейл.', userName: 'Играч' }
+      return { ok: true, message: 'Този имейл вече е в списъка ни. Благодарим!', userName: 'Играч' }
     }
     console.error('subscribeAction error:', err)
-    return { ok: false, message: 'Нещо се обърка. Опитайте отново след малко.' }
+    return { ok: false, message: 'Нещо се обърка. Опитай отново след малко.' }
   }
 }
