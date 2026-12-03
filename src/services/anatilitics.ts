@@ -73,10 +73,43 @@ export const ADD_PAYMENT_INFO = (currency: string, product: Product, quantity: n
   pushEcommerceEvent('add_payment_info', currency, product, quantity)
 }
 
-export const PURCHASE = (currency: string, orderId: string, product: Product, quantity: number) => {
+type PurchaseOrderData = {
+  value: number
+  shipping: number
+  coupon: string | null
+  items: EcommerceItem[]
+}
+
+// Покупка с реалните суми от сървъра: след отстъпката, доставката отделно, всички продукти.
+// event_id е същият, който сървърът праща към Meta (Conversions API), за да не се брои два пъти.
+export const PURCHASE = (
+  currency: string,
+  orderId: string,
+  product: Product,
+  quantity: number,
+  order?: PurchaseOrderData,
+) => {
   if (!orderId) return
 
-  pushEcommerceEvent('purchase', currency, product, quantity, {
-    transaction_id: String(orderId),
+  if (!isBrowser || !currency || !order || order.items.length === 0) {
+    pushEcommerceEvent('purchase', currency, product, quantity, {
+      transaction_id: String(orderId),
+    })
+    return
+  }
+
+  window.dataLayer = window.dataLayer || []
+  window.dataLayer.push({ ecommerce: null })
+  window.dataLayer.push({
+    event: 'purchase',
+    event_id: `purchase_${orderId}`,
+    ecommerce: {
+      transaction_id: String(orderId),
+      currency: currency.toUpperCase(),
+      value: order.value,
+      shipping: order.shipping,
+      ...(order.coupon ? { coupon: order.coupon } : {}),
+      items: order.items,
+    },
   })
 }
