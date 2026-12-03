@@ -235,12 +235,11 @@ const PaymentFormSection = () => {
         <RadioSelect
           options={[
             {
-              label: 'Плащане при доставка (наложен платеж), Плащате на куриера при получаване.',
+              label: 'Наложен платеж - плащаш на куриера при получаване.',
               value: 'cash',
             },
             {
-              label:
-                'Плащане с карта, Google Pay или Apple Pay - модерно, чисто, без излишни въпроси.',
+              label: 'С карта, Google Pay или Apple Pay.',
               value: 'card',
             },
           ]}
@@ -257,7 +256,7 @@ const PaymentFormSection = () => {
           🔒 Сигурно плащане чрез Stripe
         </GenericParagraph>
         <GenericParagraph pType="small" textColor="text-white" extraClass="w-full md:w-auto">
-          📦 Бърза доставка 1-2 дни
+          📦 Доставка до 5 работни дни
         </GenericParagraph>
         <GenericParagraph pType="small" textColor="text-white" extraClass="w-full md:w-auto">
           ↩️ 14 дни право на връщане

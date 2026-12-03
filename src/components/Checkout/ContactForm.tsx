@@ -108,7 +108,7 @@ const ContactForm = ({ scrollToCode = false }: { scrollToCode?: boolean }) => {
             formValues={formValues}
             setFormValues={setFormValues}
             extraClass="w-full"
-            placeholder="Иван"
+            placeholder="напр. Мария"
             required={true}
             error={errors.firstName}
             autoFocus={false}
@@ -119,7 +119,7 @@ const ContactForm = ({ scrollToCode = false }: { scrollToCode?: boolean }) => {
             formValues={formValues}
             setFormValues={setFormValues}
             extraClass="w-full"
-            placeholder="Иванов"
+            placeholder="напр. Петрова"
             required={true}
             error={errors.lastName}
             autoFocus={false}
@@ -142,11 +142,11 @@ const ContactForm = ({ scrollToCode = false }: { scrollToCode?: boolean }) => {
         <div className="mx-auto flex w-full min-w-[300px] flex-col gap-4">
           <TextInput
             name="email"
-            label="Емейл"
+            label="Имейл"
             formValues={formValues}
             setFormValues={setFormValues}
             extraClass="w-full"
-            placeholder="john_doe@gmail.com"
+            placeholder="напр. maria@gmail.com"
             required={true}
             error={errors.email}
             autoFocus={false}

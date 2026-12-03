@@ -365,7 +365,7 @@ const CheckoutAside = () => {
           textColor="text-primaryYellow"
           extraClass="text-[22px] md:text-[24px] leading-[150%] tracking-[0.01em] font-georgia font-[700]"
         >
-          Твоята Количка
+          Твоята количка
         </GenericParagraph>
       </div>
       <div className="w-full flex justify-center bg-purpleDark items-center py-4 border-t-[1px] border-b-[1px] border-white/20">
@@ -380,7 +380,8 @@ const CheckoutAside = () => {
           ) : (
             <>
               {/* Добави артикули за още {calculateRemainSum().toFixed(2)}лв{' '} */}
-              {Number(calculateRemainSum()).toFixed(2)}€ и доставката ще е безплатна
+              Добави още за {Number(calculateRemainSum()).toFixed(2).replace('.', ',')} € и
+              доставката е безплатна
             </>
           )}
         </GenericParagraph>
@@ -394,7 +395,7 @@ const CheckoutAside = () => {
             textColor="text-white"
             extraClass="text-center py-4"
           >
-            Вашата количка е празна
+            Количката ти е празна
           </GenericParagraph>
         ) : (
           <ul className="w-full flex flex-col">{productsContent}</ul>
