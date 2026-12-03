@@ -4,7 +4,9 @@ import { getPayload } from 'payload'
 import configPromise from '@/payload.config'
 import { roundMoney } from '@/utils/roundMoney'
 import type { Where } from 'payload' // ✅ ADDED: needed for typed where clauses in usages checks
-import { headers } from 'next/headers'
+import { cookies, headers } from 'next/headers'
+import { after } from 'next/server'
+import { sendMetaPurchase } from '@/services/metaCapi'
 
 const MAX_GLOBAL_DISCOUNT_PERCENT = 50 // ✅ ADDED: per requirements (≤ 50%)
 
@@ -463,6 +465,35 @@ export async function makeOrder(
           price: item.unitPrice,
           quantity: item.quantity,
         })),
+      }
+
+      // Покупката към Meta и от сървъра (Conversions API). Изпраща се след като
+      // клиентът вече е получил отговор, така че не забавя и не може да провали поръчката.
+      try {
+        const cookieStore = await cookies()
+        const metaInput = {
+          orderNumber,
+          email: input.email,
+          phone: input.phone,
+          firstName: input.firstName,
+          lastName: input.lastName,
+          city: input.shippingCity,
+          value: analytics.value,
+          currency: input.currency ?? 'EUR',
+          items: analytics.items,
+          consent: cookieStore.get('cookie-consent')?.value ?? null,
+          fbp: cookieStore.get('_fbp')?.value ?? null,
+          fbc: cookieStore.get('_fbc')?.value ?? null,
+          clientIp,
+          userAgent: requestHeaders.get('user-agent'),
+          eventSourceUrl: requestHeaders.get('referer'),
+        }
+        after(() => sendMetaPurchase(metaInput))
+      } catch (error) {
+        console.warn(
+          '[meta_capi] could not schedule purchase',
+          error instanceof Error ? error.message : 'unknown error',
+        )
       }
 
       return { status: 'success', orderNumber, analytics }
