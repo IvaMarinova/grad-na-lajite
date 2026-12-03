@@ -160,8 +160,8 @@ const ShoppingCardAside = () => {
           ) : (
             <>
               {/* {calculateRemainSum().toFixed(2)}лв{' '} */}
-              Добави артикули за още {Number(calculateRemainSum()).toFixed(2)}€ и доставката ще е
-              безплатна
+              Добави още за {Number(calculateRemainSum()).toFixed(2).replace('.', ',')} € и
+              доставката е безплатна
             </>
           )}
         </GenericParagraph>

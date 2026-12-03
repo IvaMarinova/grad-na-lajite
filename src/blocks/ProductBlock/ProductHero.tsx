@@ -153,19 +153,19 @@ const ProductHero = ({ hero }: { hero: ProductBlock['hero'] }) => {
                   <GenericHeading
                     textShadow={true}
                     headingType="h2"
-                    extraClass={`self-center md:self-[unset] w-fit md:w-full border-b-[1px] border-primaryYellow pb-3 !text-center md:!text-left`}
+                    extraClass={`order-1 md:order-none self-center md:self-[unset] w-fit md:w-full border-b-[1px] border-primaryYellow pb-3 !text-center md:!text-left`}
                   >
                     <RichText data={hero.heading} />
                   </GenericHeading>
                 )}
                 {hero.description && (
-                  <GenericParagraph extraClass="text-center md:text-left">
+                  <GenericParagraph extraClass="order-7 md:order-none text-center md:text-left">
                     <RichText data={hero.description} />
                   </GenericParagraph>
                 )}
                 {hero.reviews && (
                   <GenericParagraph
-                    extraClass="text-center md:text-left"
+                    extraClass="order-2 md:order-none text-center md:text-left"
                     textColor="text-primaryYellow"
                   >
                     <p>{hero.reviews}</p>
@@ -174,14 +174,14 @@ const ProductHero = ({ hero }: { hero: ProductBlock['hero'] }) => {
                 {hero.price && (
                   <GenericParagraph
                     pType="large"
-                    extraClass="text-center md:text-left"
+                    extraClass="order-3 md:order-none text-center md:text-left"
                     textColor="text-white"
                   >
                     <p>{hero.price}</p>
                   </GenericParagraph>
                 )}
                 <GenericButton
-                  styleClass="w-full md:w-fit"
+                  styleClass="order-4 md:order-none w-full md:w-fit"
                   ariaLabel={'Добави в количка'}
                   click={() => {
                     if (!mainProduct) return
@@ -192,15 +192,20 @@ const ProductHero = ({ hero }: { hero: ProductBlock['hero'] }) => {
                   {hero.links?.[0]?.link?.label || 'КУПИ СЕГА'}
                 </GenericButton>
                 {hero.conditions && (
-                  <ul className="grid md:grid-cols-2 gap-4 xl:grid-cols-4">{conditionsContent}</ul>
+                  <ul className="order-5 md:order-none grid md:grid-cols-2 gap-4 xl:grid-cols-4">
+                    {conditionsContent}
+                  </ul>
                 )}
                 {hero.discountText && (
-                  <GenericParagraph extraClass="text-center md:text-left" textColor="text-white">
+                  <GenericParagraph
+                    extraClass="order-5 md:order-none text-center md:text-left"
+                    textColor="text-white"
+                  >
                     <p>{hero.discountText}</p>
                   </GenericParagraph>
                 )}
                 {hero.extraDescription && (
-                  <div className="mt-5 border-[1px] border-primaryYellow p-3 bg-primaryYellow/20 w-full md:w-fit rounded-[16px]">
+                  <div className="order-6 md:order-none mt-5 border-[1px] border-primaryYellow p-3 bg-primaryYellow/20 w-full md:w-fit rounded-[16px]">
                     <GenericParagraph extraClass="text-center md:text-left" textColor="text-white">
                       <RichText data={hero.extraDescription} />
                     </GenericParagraph>

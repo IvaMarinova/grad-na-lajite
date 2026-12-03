@@ -69,7 +69,7 @@ const FlipCardsAndInfo = ({ data }: { data: HomeBlock['whyToChoseUs'] }) => {
               <GenericImage
                 src={media?.url || ''}
                 alt={media?.alt || ''}
-                wrapperClassName="mb-2 block w-full h-[280px] rounded-md object-contain relative"
+                wrapperClassName="mb-2 block w-full h-[250px] rounded-md object-contain relative"
                 fill={true}
                 imageClassName="w-full h-full object-contain"
               />
@@ -77,6 +77,11 @@ const FlipCardsAndInfo = ({ data }: { data: HomeBlock['whyToChoseUs'] }) => {
                 <h3 className="m-0 text-[1.2rem] font-bold heading_text_shadow">
                   <RichText data={card?.basicComponent?.heading as any} />
                 </h3>
+              )}
+              {!!description && (
+                <p className="mt-1 text-[13px] text-white/70" aria-hidden="true">
+                  Натисни за повече ↻
+                </p>
               )}
             </div>
 
