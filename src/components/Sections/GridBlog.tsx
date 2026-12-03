@@ -7,7 +7,7 @@ import { RichText } from '../Custom'
 import Link from 'next/link'
 import { SectionWrapper } from '../Wrappers'
 
-const GridBlog = ({ data }: { data: Blog[] }) => {
+const GridBlog = ({ data, title }: { data: Blog[]; title?: string }) => {
   const cardsContent = data?.map((card) => {
     const media = (card?.media as Media) ?? undefined
 
@@ -83,7 +83,12 @@ const GridBlog = ({ data }: { data: Blog[] }) => {
 
   return (
     <SectionWrapper>
-      <div className="w-full content_wrapper">
+      <div className="w-full content_wrapper flex flex-col gap-6 md:gap-10">
+        {title && (
+          <GenericHeading textShadow={true} headingType="h1" align="text-center">
+            <h1>{title}</h1>
+          </GenericHeading>
+        )}
         <ul className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">{cardsContent}</ul>
       </div>
     </SectionWrapper>

@@ -41,7 +41,7 @@ export default async function BlogPage() {
       <article className="w-full bg-purpleBackground min-h-screen pt-[68px] md:pt-[130px]">
         {draft && <LivePreviewListener />}
 
-        <GridBlog data={blogs.docs as Blog[]} />
+        <GridBlog data={blogs.docs as Blog[]} title="Блог" />
       </article>
     </>
   )

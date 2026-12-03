@@ -50,9 +50,10 @@ const HeroCommon: React.FC<CommonHero> = (props) => {
                 align="text-center md:text-right"
                 extraClass="max-w-[90%] mx-auto md:max-w-[unset] md:mx-[unset]"
               >
-                <h1 className="!text-[#FFD700]">
+                {/* Заглавието в админа вече е H1, затова тук няма втори H1 около него. */}
+                <div className="!text-[#FFD700]">
                   <RichText data={heading} />
-                </h1>
+                </div>
               </GenericHeading>
             )}
             {description && (

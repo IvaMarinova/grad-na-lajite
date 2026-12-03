@@ -94,14 +94,14 @@ export const SubscriptionFormBlock: React.FC<SubscriptionForm> = (props) => {
 
           {!!user?.subscribed ? (
             <GenericParagraph pType="large" textColor="text-white" extraClass="text-center">
-              Вече сте абониран. Благодарим!
+              Вече имаш абонамент. Благодарим!
             </GenericParagraph>
           ) : (
             <form>
               <div className="w-full flex flex-col md:flex-row items-center justify-center gap-4">
                 <input
                   type="email"
-                  placeholder="Email"
+                  placeholder="Твоят имейл"
                   className="w-full md:w-fit md:min-w-[250px] 2xl:min-w-[300px] p-2 text-[14px] md:text-[16px]
                 rounded-[10px] bg-white text-[#1a0f2e] placeholder:text-[#1a0f2e]/80 placeholder:font-bold"
                   value={email}
@@ -116,12 +116,12 @@ export const SubscriptionFormBlock: React.FC<SubscriptionForm> = (props) => {
                     subscriptionHandler()
                   }}
                 >
-                  {pending ? 'Абониране...' : 'Абонирай ме'}
+                  {pending ? 'Изпращаме...' : 'Вземи кода'}
                 </button>
               </div>
 
               <p className="text-white/60 text-[12px] md:text-[14px] mt-4 text-center">
-                Записвайки се, сте съгласни с нашата{' '}
+                Като се абонираш, приемаш нашата{' '}
                 <Link className="underline" href="/privacy-policy">
                   Политика за поверителност
                 </Link>{' '}

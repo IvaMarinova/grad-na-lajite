@@ -8,7 +8,9 @@ const DAY = 86_400_000
 export const DISMISS_DAYS = 7
 export const SUB_DAYS = 365
 
-export const POPUP_DELAY_MS = 1500
+// Прозорецът за -10% излиза след 30 секунди или след половината страница (което е първо).
+export const POPUP_DELAY_MS = 30_000
+export const POPUP_SCROLL_SHARE = 0.5
 export const LOCK_BLOCK_MS = 30_000
 
 export function getTs(key: string): number {

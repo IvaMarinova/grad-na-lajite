@@ -132,7 +132,7 @@ const ShoppingCardAside = () => {
           textColor="text-primaryYellow"
           extraClass="text-[22px] md:text-[24px] leading-[150%] tracking-[0.01em] font-georgia font-[700]"
         >
-          Твоята Количка
+          Твоята количка
         </GenericParagraph>
 
         <button
@@ -175,7 +175,7 @@ const ShoppingCardAside = () => {
             textColor="text-white"
             extraClass="text-center py-4"
           >
-            Вашата количка е празна
+            Количката ти е празна
           </GenericParagraph>
         ) : (
           <ul className="w-full flex flex-col">{productsContent}</ul>

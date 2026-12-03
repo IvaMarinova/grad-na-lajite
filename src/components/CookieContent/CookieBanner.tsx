@@ -106,9 +106,8 @@ const CookieBanner = () => {
               </div>
 
               <p className="text-primaryYellow">
-                В „Град на Лъжите“ използваме бисквитки, за да пазим тайните ти в безопасност и да
-                направим преживяването по-добро. <br /> Някои са нужни, за да работи сайтът, а други
-                помагат да разберем как го използваш.{' '}
+                Използваме бисквитки, за да работи сайтът и да разберем кои страници са полезни.
+                Можеш да приемеш всички или само нужните.{' '}
                 <Link href="/cookie-policy" className="w-full text-white text-center">
                   <span className="font-georgia font-[400] text-white text-[14px] underline hover:opacity-80">
                     Политика за бисквитки
