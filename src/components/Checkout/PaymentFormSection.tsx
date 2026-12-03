@@ -140,7 +140,13 @@ const PaymentFormSection = () => {
         const orderStatus = await makeOrder(orderData)
 
         if (orderStatus.orderNumber && !!products?.[0]) {
-          PURCHASE('EUR', orderStatus.orderNumber, products?.[0], products?.[0].orderQuantity ?? 1)
+          PURCHASE(
+            'EUR',
+            orderStatus.orderNumber,
+            products?.[0],
+            products?.[0].orderQuantity ?? 1,
+            orderStatus.analytics,
+          )
         }
 
         if (orderStatus.status === 'error') {

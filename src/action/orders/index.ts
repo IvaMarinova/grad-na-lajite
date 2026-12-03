@@ -121,9 +121,17 @@ export async function logCheckoutFailure(input: CheckoutFailureLogInput) {
   }
 }
 
+// Реалните суми на поръчката (изчислени на сървъра), за да ги отчитаме точно в Google и Meta
+export type OrderAnalytics = {
+  value: number // сума на продуктите след отстъпката, без доставката
+  shipping: number
+  coupon: string | null
+  items: Array<{ item_id: string; item_name: string; price: number; quantity: number }>
+}
+
 export async function makeOrder(
   input: CreateOrderInput,
-): Promise<{ status: 'success' | 'error'; orderNumber?: string }> {
+): Promise<{ status: 'success' | 'error'; orderNumber?: string; analytics?: OrderAnalytics }> {
   const payload = await getPayload({ config: configPromise })
 
   const now = new Date()
@@ -432,7 +440,32 @@ export async function makeOrder(
     }
 
     if (!!order) {
-      return { status: 'success', orderNumber }
+      let couponCode: string | null = null
+      if (appliedDiscountCodeId && computedDiscountAmount > 0) {
+        try {
+          const usedCode = await payload.findByID({
+            collection: 'discount-code',
+            id: appliedDiscountCodeId,
+          })
+          couponCode = usedCode?.code ? String(usedCode.code) : null
+        } catch {
+          couponCode = null
+        }
+      }
+
+      const analytics: OrderAnalytics = {
+        value: roundMoney(computedSubtotalAmount - computedDiscountAmount),
+        shipping: computedShippingFinalAmount,
+        coupon: couponCode,
+        items: itemSnapshots.map((item) => ({
+          item_id: String(item.productId),
+          item_name: item.productTitle,
+          price: item.unitPrice,
+          quantity: item.quantity,
+        })),
+      }
+
+      return { status: 'success', orderNumber, analytics }
     } else {
       await logCheckoutFailure({
         stage: 'make_order_create_returned_empty',

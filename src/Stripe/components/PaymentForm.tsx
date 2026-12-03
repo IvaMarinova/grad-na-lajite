@@ -198,6 +198,7 @@ export function PaymentForm() {
               orderStatus.orderNumber,
               products?.[0],
               products?.[0].orderQuantity ?? 1,
+              orderStatus.analytics,
             )
           }
 
