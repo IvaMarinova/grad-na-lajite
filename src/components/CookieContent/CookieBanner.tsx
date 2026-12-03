@@ -20,6 +20,13 @@ const updateGoogleConsent = (consent: Record<string, 'granted' | 'denied'>) => {
   gtag('consent', 'update', consent)
 }
 
+// Маха #cookie-settings от адреса, за да не се отвори лентата отново при презареждане.
+const clearSettingsHash = () => {
+  if (window.location.hash === '#cookie-settings') {
+    window.history.replaceState(null, '', window.location.pathname + window.location.search)
+  }
+}
+
 const CookieBanner = () => {
   const [isOpen, setIsOpen] = useState(false)
 
@@ -53,12 +60,14 @@ const CookieBanner = () => {
     try {
       const cookieConsentValue = await cookieConsent()
 
+      // Ако човек е дошъл през „Настройки на бисквитките“, лентата остава отворена.
+      const settingsRequested = window.location.hash === '#cookie-settings'
       if (cookieConsentValue === 'granted') {
         consentGrantedAdStorage(false)
-        setIsOpen(false)
+        setIsOpen(settingsRequested)
       } else if (cookieConsentValue === 'necessary') {
         consentDeniedNonEssential()
-        setIsOpen(false)
+        setIsOpen(settingsRequested)
       } else {
         consentDeniedNonEssential()
         setIsOpen(true)
@@ -73,17 +82,32 @@ const CookieBanner = () => {
     document.cookie = `cookie-consent=granted; path=/; max-age=${COOKIE_CONSENT_MAX_AGE}`
     consentGrantedAdStorage(true)
     setIsOpen(false)
+    clearSettingsHash()
   }
 
   const handleAcceptNecessary = () => {
     document.cookie = `cookie-consent=necessary; path=/; max-age=${COOKIE_CONSENT_MAX_AGE}`
     consentDeniedNonEssential()
     setIsOpen(false)
+    clearSettingsHash()
   }
 
   useEffect(() => {
     void handleCookieConsent()
   }, [handleCookieConsent])
+
+  // Връзка „Настройки на бисквитките“ (адрес, завършващ на #cookie-settings) отваря
+  // лентата отново, за да може човек да смени или оттегли съгласието си по всяко време.
+  useEffect(() => {
+    const openIfRequested = () => {
+      if (window.location.hash === '#cookie-settings') {
+        setIsOpen(true)
+      }
+    }
+    openIfRequested()
+    window.addEventListener('hashchange', openIfRequested)
+    return () => window.removeEventListener('hashchange', openIfRequested)
+  }, [])
 
   return (
     <>
@@ -106,8 +130,9 @@ const CookieBanner = () => {
               </div>
 
               <p className="text-primaryYellow">
-                Използваме бисквитки, за да работи сайтът и да разберем кои страници са полезни.
-                Можеш да приемеш всички или само нужните.{' '}
+                Използваме бисквитки, за да работи сайтът, да разберем кои страници са полезни и
+                да измерваме рекламите си в Google, Facebook и Instagram. Можеш да приемеш всички
+                или само нужните и да промениш избора си по всяко време.{' '}
                 <Link href="/cookie-policy" className="w-full text-white text-center">
                   <span className="font-georgia font-[400] text-white text-[14px] underline hover:opacity-80">
                     Политика за бисквитки
