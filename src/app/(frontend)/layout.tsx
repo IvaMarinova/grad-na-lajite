@@ -157,11 +157,14 @@ export default async function RootLayout(props: { children: React.ReactNode }) {
           <script id="default-consent">
             {`window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
+  // Ако човекът вече е приел бисквитките при предишно посещение, съгласието е „granted“
+  // още преди да се зареди GTM. Така и първият page_view (с UTM източника) се отчита.
+  var consentState = document.cookie.split('; ').indexOf('cookie-consent=granted') !== -1 ? 'granted' : 'denied';
            gtag('consent', 'default', {
-    'ad_storage': 'denied',
-    'ad_user_data': 'denied',
-    'ad_personalization': 'denied',
-    'analytics_storage': 'denied'
+    'ad_storage': consentState,
+    'ad_user_data': consentState,
+    'ad_personalization': consentState,
+    'analytics_storage': consentState
   });`}
           </script>
 
