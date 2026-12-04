@@ -256,7 +256,7 @@ const PaymentFormSection = () => {
           🔒 Сигурно плащане чрез Stripe
         </GenericParagraph>
         <GenericParagraph pType="small" textColor="text-white" extraClass="w-full md:w-auto">
-          📦 Доставка до 5 работни дни
+          📦 Изпращаме в същия работен ден
         </GenericParagraph>
         <GenericParagraph pType="small" textColor="text-white" extraClass="w-full md:w-auto">
           ↩️ 14 дни право на връщане
