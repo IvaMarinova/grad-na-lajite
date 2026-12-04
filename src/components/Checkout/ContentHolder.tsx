@@ -1,6 +1,6 @@
 'use client'
 
-import React, { Suspense, useEffect, useState } from 'react'
+import React, { Suspense, useEffect, useRef, useState } from 'react'
 import CheckoutAside from './CheckoutAside'
 import CheckoutForms from './CheckoutForms'
 import { SpeedySite } from '@/Speedy/types'
@@ -61,8 +61,13 @@ const ContentHolder = ({
     setIsClient(true)
   }, [])
 
+  // Започната поръчка се отчита веднъж на посещение на страницата.
+  // Иначе всяка промяна в количката (брой, код за отстъпка) я брои отново.
+  const checkoutTracked = useRef(false)
+
   useEffect(() => {
-    if (!mainProduct) return
+    if (!mainProduct || checkoutTracked.current) return
+    checkoutTracked.current = true
     INITIATE_CHECKOUT('EUR', mainProduct, products?.[0]?.orderQuantity ?? 1)
   }, [mainProduct, products])
 
