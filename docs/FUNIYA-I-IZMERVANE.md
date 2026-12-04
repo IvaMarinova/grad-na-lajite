@@ -79,7 +79,24 @@
 - Коледен код TAMNORID15 (-15%) до 31 декември.
 - Коледен имейл до абонатите: шаблон „Коледа 2026 - TAMNORID15“ (`campaign_special`), заявка „Коледа 2026 - до абонатите“. Линковете са с `utm_source=newsletter&utm_medium=email&utm_campaign=koleda2026`.
 
-## 8. Как се правят промени по кода
+## 8. Линкове, които водят направо в поръчката
+
+`/checkout?order-count=N&voucher-code=КОД` отваря поръчката с N игри в количката и прилага кода сам.
+Ако кодът е изтекъл, полето остава празно, без грешка. Новият сайт трябва да приема същите параметри
+или да пренасочва към тях, защото линковете са вече в Instagram.
+
+Готови линкове (до 31 декември с TAMNORID15; след това да се сменят):
+
+| Къде | Линк |
+|---|---|
+| История в Instagram, стикер „Линк“ | `https://gradnalajite.bg/checkout?order-count=1&voucher-code=TAMNORID15&utm_source=instagram&utm_medium=story&utm_campaign=koleda2026` |
+| Био в Instagram | `https://gradnalajite.bg/checkout?order-count=1&voucher-code=TAMNORID15&utm_source=instagram&utm_medium=bio&utm_campaign=koleda2026` |
+| Отговор в съобщения | `https://gradnalajite.bg/checkout?order-count=1&voucher-code=TAMNORID15&utm_source=instagram&utm_medium=dm&utm_campaign=koleda2026` |
+| Две кутии (история) | `https://gradnalajite.bg/checkout?order-count=2&voucher-code=TAMNORID15&utm_source=instagram&utm_medium=story&utm_campaign=koleda2026_2kutii` |
+
+Магазин в Instagram (етикети на продукта) засега не е възможен: при създаване на магазин Meta не предлага България като основен пазар (проверено на 4 декември 2026).
+
+## 9. Как се правят промени по кода
 
 - Всяка промяна е в отделен клон и отделна заявка (pull request) със заглавие и описание на обикновен език.
 - Всяка промяна се описва в `PROMENI.md`.

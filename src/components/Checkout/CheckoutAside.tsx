@@ -9,7 +9,7 @@ import {
   addOrderQuantity,
   setCheckoutFormData,
 } from '@/store/features/checkout'
-import React, { useEffect, useState, useTransition } from 'react'
+import React, { useEffect, useRef, useState, useTransition } from 'react'
 import { GenericButton, GenericHeading, GenericImage, GenericParagraph } from '../Generic'
 import Link from 'next/link'
 import { validateDiscountCode } from '@/action/discountCode/validateAndPreviewDiscountCode'
@@ -64,6 +64,36 @@ const CheckoutAside = () => {
 
     setVoucherCodeAnimation(true)
   }, [formData.email])
+
+  // Код от линка (напр. ?voucher-code=TAMNORID15 от Instagram) се прилага сам при отваряне,
+  // без човек да натиска „Приложи“. Ако кодът вече не важи (стар линк, изтекъл код),
+  // полето остава празно и не показваме грешка - клиентът просто плаща цената.
+  const linkCodeTried = useRef(false)
+  const linkCode = searchParams.get('voucher-code')
+  const hasAppliedCode = Boolean(checkOutFormData.discountCode?.code)
+  useEffect(() => {
+    if (linkCodeTried.current || !linkCode || hasAppliedCode) return
+    linkCodeTried.current = true
+
+    validateDiscountCode(linkCode, checkOutFormData.email ?? null, user?.id ?? null).then(
+      (result) => {
+        if (result.ok) {
+          dispatch(
+            setCheckoutFormData({
+              discountCode: {
+                discountCodeId: result.discountCodeId,
+                code: result.normalizedCode,
+                discountType: result.discountType,
+                discountValue: result.discountValue,
+              },
+            }),
+          )
+        } else {
+          setFormValues({ code: '' })
+        }
+      },
+    )
+  }, [linkCode, hasAppliedCode, checkOutFormData.email, user?.id, dispatch])
 
   // Кодът може да се приложи преди данните за контакт, за да се види цената веднага.
   // Щом клиентът попълни имейла, кодът се проверява отново - например дали вече
