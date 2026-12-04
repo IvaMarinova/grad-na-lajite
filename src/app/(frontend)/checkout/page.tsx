@@ -33,7 +33,7 @@ export default async function CheckoutPage() {
   }
 
   return (
-    <div className="fixed w-full inset-0 h-screen overflow-y-auto bg-purpleBackground z-[30]">
+    <div className="fixed w-full inset-0 h-screen overflow-y-auto bg-purpleBackground z-[30] pb-[var(--cookie-banner-h,0px)]">
       <SetCouriers couriers={couriers} />
 
       <CheckoutHeader />

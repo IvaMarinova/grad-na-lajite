@@ -1,6 +1,6 @@
 'use client'
 
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { GenericButton, GenericImage } from '../Generic'
 import Link from 'next/link'
 import cookieConsent from '@/action/cookieConsent'
@@ -29,6 +29,31 @@ const clearSettingsHash = () => {
 
 const CookieBanner = () => {
   const [isOpen, setIsOpen] = useState(false)
+  const bannerRef = useRef<HTMLDivElement>(null)
+
+  // Докато банерът е отворен, страницата получава празно място отдолу колкото него.
+  // Така на телефона може да се превърти до бутоните в края (напр. „Продължи“ в поръчката)
+  // и банерът не ги закрива. Височината е и в CSS променливата --cookie-banner-h
+  // за страници със собствено превъртане (поръчката).
+  useEffect(() => {
+    const banner = bannerRef.current
+    if (!isOpen || !banner) return
+
+    const reserveSpace = () => {
+      document.body.style.paddingBottom = `${banner.offsetHeight}px`
+      document.documentElement.style.setProperty('--cookie-banner-h', `${banner.offsetHeight}px`)
+    }
+    reserveSpace()
+
+    const observer = new ResizeObserver(reserveSpace)
+    observer.observe(banner)
+
+    return () => {
+      observer.disconnect()
+      document.body.style.paddingBottom = ''
+      document.documentElement.style.removeProperty('--cookie-banner-h')
+    }
+  }, [isOpen])
 
   // fireGrantedEvent: true само при ново натискане на „Приемам всички“.
   // При вече прието съгласие (бисквитката е там) layout.tsx слага „granted“ още при
@@ -112,7 +137,7 @@ const CookieBanner = () => {
   return (
     <>
       {isOpen ? (
-        <div className="fixed bottom-0 left-0 z-50 right-0">
+        <div ref={bannerRef} className="fixed bottom-0 left-0 z-50 right-0">
           <div
             className="flex flex-col gap-3 bg-purpleLight 
       px-4 py-3 md:py-4 text-sm text-slate-50 shadow-2xl md:flex-row md:items-center md:justify-between md:gap-6"
@@ -129,7 +154,7 @@ const CookieBanner = () => {
                 <h2 className=" text-base font-semibold">Бисквитки</h2>
               </div>
 
-              <p className="text-primaryYellow">
+              <p className="text-primaryYellow text-[13px] leading-snug md:text-sm">
                 Използваме бисквитки, за да работи сайтът, да разберем кои страници са полезни и
                 да измерваме рекламите си в Google, Facebook и Instagram. Можеш да приемеш всички
                 или само нужните и да промениш избора си по всяко време.{' '}
@@ -141,7 +166,7 @@ const CookieBanner = () => {
               </p>
             </div>
 
-            <div className="flex flex-col items-center gap-2 justify-center">
+            <div className="flex flex-row md:flex-col items-center gap-4 md:gap-2 justify-center">
               <GenericButton
                 type="button"
                 styleClass="!text-[12px] !px-2 !py-1"
