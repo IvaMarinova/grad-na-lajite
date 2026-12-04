@@ -65,6 +65,26 @@ const CheckoutAside = () => {
     setVoucherCodeAnimation(true)
   }, [formData.email])
 
+  // Кодът може да се приложи преди данните за контакт, за да се види цената веднага.
+  // Щом клиентът попълни имейла, кодът се проверява отново - например дали вече
+  // не е използван от същия човек. Ако не важи, махаме го и показваме защо.
+  const appliedCode = checkOutFormData.discountCode?.code
+  useEffect(() => {
+    if (!formData.email || !appliedCode) return
+
+    let cancelled = false
+    validateDiscountCode(appliedCode, formData.email, user?.id ?? null).then((result) => {
+      if (cancelled || result.ok) return
+      dispatch(setCheckoutFormData({ discountCode: null }))
+      setFormValues({ code: appliedCode })
+      setCodeError(getErrorCodeMessage(result.reason))
+    })
+
+    return () => {
+      cancelled = true
+    }
+  }, [formData.email, appliedCode, user?.id, dispatch])
+
   const calculateShippingPrice = (shippingName: 'econt' | 'speedy' | 'boxnow') => {
     if (!shippingName) return 0
 
@@ -293,20 +313,10 @@ const CheckoutAside = () => {
                     click={checkDiscountCodeHandler}
                     variant="primary"
                     styleClass="!py-[10px] w-full"
-                    disabled={!formValues.code || pending || !checkOutFormData.email}
+                    disabled={!formValues.code || pending}
                   >
                     {pending ? 'проверка....' : 'приложи'}
                   </GenericButton>
-                  {!checkOutFormData.email && (
-                    <div className="absolute bottom-0 left-0 translate-y-[120%]">
-                      <GenericParagraph
-                        pType="custom"
-                        extraClass="pl-1 !leading-[110%] text-[14px]"
-                      >
-                        моля попълнете `Данни за контакт`
-                      </GenericParagraph>
-                    </div>
-                  )}
                   {codeError && (
                     <div className="absolute bottom-0 left-0 translate-y-[120%]">
                       <GenericParagraph
