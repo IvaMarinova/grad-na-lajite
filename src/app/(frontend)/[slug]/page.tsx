@@ -13,6 +13,9 @@ import SetExtraComments from '@/components/Setters/SetExtraComments'
 import { Blog } from '@/payload-types'
 import SetBlogs from '@/components/Setters/SetBlogs'
 
+// Колко статии да има в лентата „блог“ на началната страница.
+const HOME_BLOG_LIMIT = 6
+
 export async function generateStaticParams() {
   const payload = await getPayload({ config: configPromise })
   const pages = await payload.find({
@@ -105,6 +108,7 @@ export default async function Page({ params: paramsPromise }: Args) {
     const blogsToRender = await payload.find({
       collection: 'blog',
       limit: 100,
+      sort: '-createdAt',
       select: {
         slug: true,
         heading: true,
@@ -123,7 +127,15 @@ export default async function Page({ params: paramsPromise }: Args) {
       },
     })
 
-    blogs = blogsToRender.docs as Blog[]
+    // На началната страница: до 6 статии, най-новите първи.
+    // Статиите за отминали събития (адресът им завършва на година, напр. comic-con-2026)
+    // отиват най-отзад, за да не са първото, което вижда човек.
+    const isEventPost = (blog: Blog) => /-20\d\d$/.test(blog.slug || '')
+    const allBlogs = blogsToRender.docs as Blog[]
+    blogs = [
+      ...allBlogs.filter((blog) => !isEventPost(blog)),
+      ...allBlogs.filter(isEventPost),
+    ].slice(0, HOME_BLOG_LIMIT)
   }
 
   return (
