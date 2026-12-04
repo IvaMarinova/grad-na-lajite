@@ -133,7 +133,7 @@ const ContactForm = ({ scrollToCode = false }: { scrollToCode?: boolean }) => {
             formValues={formValues}
             setFormValues={setFormValues}
             extraClass="w-full"
-            placeholder="+359888888888"
+            placeholder="напр. 0888 123 456"
             required={true}
             error={errors.phoneNumber}
             autoFocus={false}

@@ -150,9 +150,18 @@ export async function validateDiscountCode(
     const hasAuthenticatedUser = typeof userId === 'number'
     const hasGuestEmail = Boolean(normalizedEmail)
 
+    // Без имейл кодът се показва като предварителен преглед на цената.
+    // Лимитът на човек се проверява, щом клиентът попълни имейла си
+    // (количката проверява кода отново), и пак при създаването на поръчката.
     if (!hasAuthenticatedUser && !hasGuestEmail) {
-      await logAttempt(false, 'USER_IDENTIFICATION_REQUIRED')
-      return { ok: false as const, normalizedCode, reason: 'USER_IDENTIFICATION_REQUIRED' }
+      await logAttempt(true)
+      return {
+        ok: true,
+        normalizedCode,
+        discountCodeId: String(discountCode.id),
+        discountType: discountCode.discountType,
+        discountValue: discountCode.discountValue,
+      }
     }
 
     let perCustomerUsageWhere: Where
