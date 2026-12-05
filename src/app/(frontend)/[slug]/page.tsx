@@ -12,6 +12,7 @@ import { RenderBlocks } from '@/blocks/RenderBlocks'
 import SetExtraComments from '@/components/Setters/SetExtraComments'
 import { Blog } from '@/payload-types'
 import SetBlogs from '@/components/Setters/SetBlogs'
+import ProductJsonLd from '@/components/Seo/ProductJsonLd'
 
 // Колко статии да има в лентата „блог“ на началната страница.
 const HOME_BLOG_LIMIT = 6
@@ -147,6 +148,7 @@ export default async function Page({ params: paramsPromise }: Args) {
           <CategoriesItemList />
         </>
       )} */}
+      {slug === 'products' && <ProductJsonLd description={page.meta?.description} />}
       <article className="w-full bg-[#200226] min-h-[100svh]">
         <PayloadRedirects disableNotFound url={url} />
 
