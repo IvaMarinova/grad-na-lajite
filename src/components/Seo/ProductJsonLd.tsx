@@ -17,8 +17,9 @@ const GTIN_BY_PRODUCT_ID: Record<number, string> = {
   1: '3800600015179',
 }
 
-// Най-евтината доставка (BoxNow до автомат) - същата като в Merchant Center.
-const SHIPPING_RATE_EUR = 1.79
+// Цената на доставката нарочно НЕ е тук. Тя зависи от куриера и от това дали е до автомат,
+// офис или адрес (от 1,79 € до 5,80 €), а този формат приема само една цена.
+// Google я взима от настройките в Merchant Center, където автомат и адрес са отделно.
 const RETURN_DAYS = 14
 
 const absoluteUrl = (url: string) => (url.startsWith('http') ? url : `${SITE_URL}${url}`)
@@ -69,20 +70,6 @@ const ProductJsonLd = async ({ description }: { description?: string | null }) =
       itemCondition: 'https://schema.org/NewCondition',
       availability:
         product.quantity > 0 ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
-      shippingDetails: {
-        '@type': 'OfferShippingDetails',
-        shippingRate: {
-          '@type': 'MonetaryAmount',
-          value: SHIPPING_RATE_EUR.toFixed(2),
-          currency: 'EUR',
-        },
-        shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'BG' },
-        deliveryTime: {
-          '@type': 'ShippingDeliveryTime',
-          handlingTime: { '@type': 'QuantitativeValue', minValue: 0, maxValue: 2, unitCode: 'DAY' },
-          transitTime: { '@type': 'QuantitativeValue', minValue: 1, maxValue: 3, unitCode: 'DAY' },
-        },
-      },
       hasMerchantReturnPolicy: {
         '@type': 'MerchantReturnPolicy',
         applicableCountry: 'BG',

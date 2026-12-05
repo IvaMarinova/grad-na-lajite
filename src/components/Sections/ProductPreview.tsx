@@ -18,8 +18,6 @@ export default function ProductPreview({ data }: { data: HomeBlock['singlePrevie
         <HeadingPlusDescription heading={data?.heading} description={data?.description} />
 
         <article
-          itemScope
-          itemType="https://schema.org/Product"
           className="bg-[#d4af37] p-6 md:p-10 
           rounded-[24px] w-full md:w-[480px] 
           md:aspect-square aspect-[2/2.5] shadow-sm m-auto 
