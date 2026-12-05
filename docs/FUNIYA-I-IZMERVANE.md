@@ -16,6 +16,8 @@
 | Цена | 23,99 € | Ако се смени, трябва да се смени и в Merchant Center. |
 | Основен адрес | `https://gradnalajite.bg` (без www) | www пренасочва с 308. Всички линкове, UTM и каталози са с този адрес. |
 
+Данните за Google на продуктовата страница (structured data, `src/components/Seo/ProductJsonLd.tsx`) носят същите стойности: ID, баркод, марка, цена, наличност, доставка 1,79 € и връщане 14 дни. Новата страница на продукта трябва да ги запази.
+
 ## 2. Събития, които сайтът праща (dataLayer)
 
 Пращат се от `src/services/anatilitics.ts`. Google Tag Manager (`GTM-PZFKNNKN`) ги превежда
