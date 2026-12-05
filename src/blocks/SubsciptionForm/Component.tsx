@@ -2,6 +2,7 @@
 
 import { subscribeAction } from '@/action/subscribe'
 import { SIGN_UP } from '@/services/anatilitics'
+import { isNewSubscription } from '@/utils/isNewSubscription'
 import { GenericHeading, GenericImage, GenericParagraph } from '@/components/Generic'
 import SectionWrapper from '@/components/Wrappers/SectionWrapper'
 import { useAppDispatch, useAppSelector } from '@/hooks/redux-hooks'
@@ -34,7 +35,8 @@ export const SubscriptionFormBlock: React.FC<SubscriptionForm> = (props) => {
         const res = await subscribeAction(email, 'other')
 
         if (res.ok) {
-          SIGN_UP('other')
+          // Нов абонамент се отчита само ако имейлът не е бил в списъка досега.
+          if (isNewSubscription(res)) SIGN_UP('other')
           setMessage(res.message)
 
           dispatch(

@@ -9,10 +9,10 @@ import { roundMoney } from '@/utils/roundMoney'
 import { CreateOrderInput, logCheckoutFailure, makeOrder } from '@/action/orders'
 import { ROOT } from '@/constant'
 import { useCheckout } from '@/hooks/useCheckout'
-import { subscribeAction } from '@/action/subscribe'
+import { subscribeFromCheckout } from '@/utils/subscribeFromCheckout'
 import { addSubscribeValueToCookie } from '@/utils/subscribeToCookie'
 import { LS_SUBSCRIBED, setForDays, SUB_DAYS } from '@/utils/newsletterPopup'
-import { ADD_PAYMENT_INFO, PURCHASE, SIGN_UP } from '@/services/anatilitics'
+import { ADD_PAYMENT_INFO, PURCHASE } from '@/services/anatilitics'
 
 export function PaymentForm() {
   const dispatch = useAppDispatch()
@@ -211,8 +211,7 @@ export function PaymentForm() {
           }
 
           if (!!userWantSubscription) {
-            subscribeAction(formData.email, 'checkout')
-            SIGN_UP('checkout')
+            subscribeFromCheckout(formData.email)
 
             setForDays(LS_SUBSCRIBED, SUB_DAYS) // ✅ 365 дни suppression
 
