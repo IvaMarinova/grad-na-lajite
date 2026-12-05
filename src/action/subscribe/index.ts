@@ -4,15 +4,7 @@ import crypto from 'node:crypto'
 import configPromise from '@payload-config'
 import type { User } from '@/payload-types'
 import { getPayload } from 'payload'
-
-type SubscribeResult =
-  | {
-      ok: true
-      message: string
-      discountCode?: string
-      userName: string
-    }
-  | { ok: false; message: string; fieldErrors?: { email?: string } }
+import type { SubscribeResult } from './types'
 
 async function createUniqueDiscountCode(
   ensureUnique: (code: string) => Promise<boolean>,
@@ -104,6 +96,7 @@ export async function subscribeAction(
       }
       return {
         ok: true,
+        isNew: false,
         message: userId
           ? 'Вече имаш абонамент. Благодарим!'
           : 'Този имейл вече е в списъка ни. Благодарим!',
@@ -125,6 +118,7 @@ export async function subscribeAction(
 
     return {
       ok: true,
+      isNew: true,
       message: 'Готово! Провери пощата си - кодът е там.',
       discountCode: userRes.docs.length > 0 ? discountCodeToReturn : anonimousDiscountCodeToReturn,
       userName: userId ? ((userRes.docs[0] as User).firstName as string) : 'Играч',
@@ -132,7 +126,12 @@ export async function subscribeAction(
   } catch (error: unknown) {
     const err = error as { data: { errors: { message: string }[] } }
     if (err?.data?.errors?.[0]?.message?.includes('unique')) {
-      return { ok: true, message: 'Този имейл вече е в списъка ни. Благодарим!', userName: 'Играч' }
+      return {
+        ok: true,
+        isNew: false,
+        message: 'Този имейл вече е в списъка ни. Благодарим!',
+        userName: 'Играч',
+      }
     }
     console.error('subscribeAction error:', err)
     return { ok: false, message: 'Нещо се обърка. Опитай отново след малко.' }

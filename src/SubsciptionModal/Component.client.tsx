@@ -2,6 +2,7 @@
 
 import { subscribeAction } from '@/action/subscribe'
 import { SIGN_UP } from '@/services/anatilitics'
+import { isNewSubscription } from '@/utils/isNewSubscription'
 import { CloseCircle, DiscountIcon } from '@/assets/icons'
 import { GenericHeading, GenericImage, GenericParagraph } from '@/components/Generic'
 import { useAppDispatch, useAppSelector } from '@/hooks/redux-hooks'
@@ -58,7 +59,8 @@ const SubscriptionModalClient = ({ data }: { data: SubscriptionModal }) => {
         const res = await subscribeAction(email, 'popup')
 
         if (res.ok) {
-          SIGN_UP('popup')
+          // Нов абонамент се отчита само ако имейлът не е бил в списъка досега.
+          if (isNewSubscription(res)) SIGN_UP('popup')
           // IMPORTANT: write suppression immediately (prevents multi-tab race)
           setForDays(LS_SUBSCRIBED, SUB_DAYS)
 
